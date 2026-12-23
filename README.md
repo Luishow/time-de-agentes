@@ -8,8 +8,8 @@ Eles preparam posts, vídeos, propostas, respostas para clientes, contas e relat
 
 Faça no computador. Pelo celular não dá.
 
-1. **Baixe o OpenBot** em [openbot.run](https://openbot.run) e abra. Serve para Windows 10 ou 11 de 64 bits e para Mac com macOS 13 ou mais novo. Mac com processador Intel: use o botão **Baixar para Intel Mac**.
-2. **Entre com o seu e-mail.** Isso cria a sua conta do OpenBot, que é grátis. Chega um código: digite na tela. Não chegou? Olhe no spam.
+1. **Baixe o OpenBot** em [openbot.run](https://openbot.run) e abra. Serve para Windows 10 ou 11 de 64 bits e para Mac com macOS 13.5 ou mais novo. Mac com processador Intel: use o botão **Baixar para Intel Mac**.
+2. **Escolha o português e entre com o seu e-mail.** Isso cria a sua conta do OpenBot, que é grátis. Chega um código: digite na tela. Não chegou? Olhe no spam.
 3. **Escolha a sua IA.** Ele pergunta se você já paga por alguma. Paga ChatGPT, Claude ou Gemini? Entre na sua conta e espere aparecer **Conexão com ... pronta**. Não paga? Escolha **Não, começar de graça**.
 4. **Só depois disso, clique em Pular configuração.** Antes de a conexão ficar pronta, esse botão troca a sua IA pela grátis.
 5. **Cole esta mensagem inteira** na conversa. Para copiar, passe o mouse no quadro e clique no ícone do canto direito:
@@ -39,7 +39,7 @@ compartilhada do OpenBot e criar os agentes e os canais da equipe.
 
 **Quanto custa.** A equipe é grátis. Ela usa a IA que você ligou no OpenBot e gasta do limite do seu plano. Com a IA grátis dá para começar, mas o limite é menor e algumas não enxergam imagem. O OpenBot é grátis para uso pessoal; para usar em empresa, ele pede uma licença paga, com o preço em [openbot.run/pt/pricing](https://openbot.run/pt/pricing).
 
-**Onde ficam os dados.** Os arquivos ficam no seu computador. O que a equipe lê para trabalhar vai para a IA que você escolheu, como em qualquer conversa com ela. A IA grátis do OpenBot pode usar o que lê para treinar: nela, não ponha mensagem de cliente, extrato nem lista de contatos. Em nenhuma ponha senha, documento ou dado de cartão.
+**Onde ficam os dados.** Os arquivos ficam no seu computador. O que a equipe lê para trabalhar vai para a IA que você escolheu, como em qualquer conversa com ela. A IA grátis do OpenBot pode usar o que lê para treinar: nela, não ponha mensagem de cliente, extrato nem lista de contatos. Em nenhuma ponha senha, número de cartão nem foto de documento pessoal.
 
 **O que ela mexe no computador.** Um agente do OpenBot nasce podendo ler e mudar arquivos. Os desta equipe têm a regra de trabalhar só na pasta da empresa e de nunca apagar nada. A página que abre no fim da instalação mostra como pôr uma trava em cada um. No Windows, a trava só funciona com o ChatGPT.
 
@@ -52,7 +52,7 @@ compartilhada do OpenBot e criar os agentes e os canais da equipe.
 - **O Windows mostrou uma tela azul ao abrir o OpenBot.** Confira se você baixou de openbot.run. Se foi de lá, clique em **Mais informações** e em **Executar assim mesmo**.
 - **O OpenBot não abre no Mac.** Se o seu Mac tem processador Intel, volte ao site e use o botão **Baixar para Intel Mac**.
 - **A instalação parou no meio.** Cole a mesma mensagem de novo e confirme a empresa. Ela continua de onde parou.
-- **O limite da IA acabou.** Espere ele voltar e cole a mesma mensagem.
+- **O limite da IA acabou.** Espere ele voltar. Estava instalando? Cole a mesma mensagem. Já estava usando a equipe? Escreva "continua" na conversa em que parou.
 - **Quero trocar a IA da equipe.** Na barra do lado, clique em **Mais**, em **Provedores**, e entre na sua conta. Depois escreva ao Diretor-geral: "passa a equipe toda para o ChatGPT". Ele não responde, porque o limite acabou? No alto da conversa dele, clique no nome do modelo, escolha um da sua conta e peça de novo.
 - **Uso o Claude. Posso?** Funciona, com um risco. A Anthropic, dona do Claude, ainda não confirmou ao OpenBot se a assinatura pode ser usada por dentro dele. Se ela entender que não pode, a sua conta pode ser limitada ou fechada, até sem aviso. Quem não quer correr esse risco usa outra IA.
 
@@ -62,6 +62,6 @@ Cole a mesma mensagem e confirme a empresa. A equipe é trocada pela versão nov
 
 ## Uso e créditos
 
-Grátis para usar e adaptar, como está e sem garantia. No primeiro uso, as ferramentas de imagem e vídeo baixam programas livres feitos por outras pessoas: Node.js, FFmpeg, Whisper, Transformers.js e letras do Google Fonts. Se o computador não tiver Chrome, Edge nem Brave, elas baixam também um navegador do Google, de cerca de 100 MB, só para gerar as imagens. O OpenBot é de outra empresa, que não tem ligação com este projeto.
+Grátis para usar e adaptar, como está e sem garantia. No primeiro uso, as ferramentas baixam programas livres feitos por outras pessoas: Node.js, FFmpeg, Whisper, Transformers.js e letras do Google Fonts. Eles ficam em uma pasta só deles, dentro da pasta do OpenBot. Se o computador não tiver Chrome, Edge nem Brave, elas baixam também um navegador do Google, de cerca de 100 MB, só para gerar imagens e PDFs. O primeiro vídeo é o que mais baixa: uns 400 MB, uma vez só. O OpenBot é de outra empresa, que não tem ligação com este projeto.
 
-Versão 1.0.0.
+Versão 1.0.1.

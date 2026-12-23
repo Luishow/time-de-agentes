@@ -1,4 +1,4 @@
-﻿# Instalar a equipe de agentes no OpenBot (Mojak Agents, versão 1.0.0)
+﻿# Instalar a equipe de agentes no OpenBot (Mojak Agents, versão 1.0.1)
 
 Estas instruções são para o agente do OpenBot que recebeu o pedido. Quem pediu tem ou cuida de uma empresa e não programa. Leia tudo antes de começar e siga na ordem.
 
@@ -8,7 +8,7 @@ Estas instruções são para o agente do OpenBot que recebeu o pedido. Quem pedi
 
 - Português do Brasil, frases curtas, sem termo técnico. Não mostre comando, código nem erro em inglês.
 - Uma linha antes de cada etapa, para ela saber o que está acontecendo.
-- Nunca peça senha, cartão ou código. Nunca use modo administrador. Nunca apague nada.
+- Nunca peça senha, cartão ou código. Nunca use modo administrador. Nunca apague nada nem ofereça apagar.
 - Falhou? Tente mais uma vez. Falhou de novo? Pare, diga o que não funcionou e o que ela pode fazer. Não invente outro caminho nem baixe de outro lugar.
 
 **No PowerShell do Windows, os acentos podem chegar trocados** (`Ã§` ou `├º` no lugar de `ç`). Leia todo texto com `Get-Content -Raw -Encoding UTF8 ARQUIVO`. Este guia apareceu assim? Baixe de novo com `curl.exe -o`, para um arquivo, e leia desse jeito.
@@ -23,10 +23,10 @@ Você vai usar estas ferramentas do OpenBot: `list_agents`, `read_agent`, `creat
 
 Antes de falar com ela, veja duas coisas:
 
-1. **A equipe já está neste computador?** Olhe cada pasta dentro da pasta compartilhada do OpenBot (nas suas instruções ela aparece como "shared directory"). Alguma tem `equipe/versao.txt`? O nome da empresa está em `list_agents`: a descrição dos agentes dela começa com "Equipe" e o nome.
+1. **A equipe já está neste computador?** Chame `list_agents`. Algum agente tem a descrição que começa com "Equipe" e o nome de uma empresa, com ou sem "(Mojak" e um número depois? Então a equipe já está, e esse é o nome da empresa. Nenhum tem? Olhe dentro de cada pasta da pasta compartilhada do OpenBot (nas suas instruções ela aparece como "shared directory"). Alguma tem `equipe/versao.txt` ou uma pasta `equipe-antiga-...`? Então também já está, e a instalação parou antes de criar os agentes.
 2. **Qual é a sua inteligência artificial?** Chame `read_agent`, sem argumento. Provedor `opencode` com um modelo que termina em "free", ou com o `big-pickle`, é a grátis do OpenBot.
 
-**A equipe já está?** Pergunte com `ask_user`: "A equipe da empresa X já está neste computador. É para continuar ou atualizar essa?", com as opções "Sim, é essa" e "Não, é outra empresa". É essa? Use a pasta e o nome que já existem e vá para **Continuar ou atualizar**, no fim.
+**A equipe já está?** Mojak Agents é o nome deste pacote, não de uma empresa. A equipe que você achou é ele, com o nome da empresa dela. Pergunte com `ask_user`: "A equipe da empresa X já está neste computador. É para continuar ou atualizar essa?", com as opções "Sim, é essa" e "Não, é outra empresa". É essa? Use a pasta e o nome que já existem e vá para **Continuar ou atualizar**, no fim. Só achou a pasta, sem nenhum agente? Pergunte também como se escreve o nome da empresa, porque o da pasta não tem acento nem maiúscula.
 
 **Não está, ou é outra empresa?** Em uma mensagem curta, conte:
 
@@ -59,15 +59,15 @@ A `PASTA` já existe? Se for desta empresa, vá para **Continuar ou atualizar**,
 O pacote vai para a sua pasta de trabalho. Mac, Linux ou Git Bash:
 
 ```sh
-P="$PWD/mojak-agents-1.0.0"; mkdir -p "$P"
-curl -fsSL --retry 2 "ENDERECO/mojak-agents-1.0.0.zip" -o "$P/pacote.zip" && { shasum -a 256 "$P/pacote.zip" 2>/dev/null || sha256sum "$P/pacote.zip"; }
+P="$PWD/mojak-agents-1.0.1"; mkdir -p "$P"
+curl -fsSL --retry 2 "ENDERECO/mojak-agents-1.0.1.zip" -o "$P/pacote.zip" && { shasum -a 256 "$P/pacote.zip" 2>/dev/null || sha256sum "$P/pacote.zip"; }
 ```
 
 Windows, no PowerShell:
 
 ```powershell
-$p = "$PWD\mojak-agents-1.0.0"; New-Item -ItemType Directory -Force $p | Out-Null
-curl.exe -fsSL --retry 2 "ENDERECO/mojak-agents-1.0.0.zip" -o "$p\pacote.zip"
+$p = "$PWD\mojak-agents-1.0.1"; New-Item -ItemType Directory -Force $p | Out-Null
+curl.exe -fsSL --retry 2 "ENDERECO/mojak-agents-1.0.1.zip" -o "$p\pacote.zip"
 (Get-FileHash "$p\pacote.zip" -Algorithm SHA256).Hash.ToLower()
 ```
 
@@ -75,7 +75,7 @@ Se o `ENDERECO` for uma pasta do computador, copie o arquivo em vez de baixar.
 
 O resultado precisa ser exatamente este:
 
-`5bea39b77fed4c29aa38e697b47bd89a4b85f7b4d559d6d5e29cee26e527947d`
+`9eb895c909ad0642ab666b1e09a1bcd9b121d798c4e6d141676eeaa5fdf54e59`
 
 Deu diferente? O download veio errado ou o arquivo foi trocado. Não abra. Espere cinco minutos, baixe este guia e o pacote de novo e, se continuar, pare e avise.
 
@@ -84,30 +84,30 @@ Deu diferente? O download veio errado ou o arquivo foi trocado. Não abra. Esper
 Mac, Linux ou Git Bash:
 
 ```sh
-P="$PWD/mojak-agents-1.0.0"; D="PASTA"
-unzip -q -o "$P/pacote.zip" -d "$P" && if [ -e "$D" ]; then echo "JA EXISTE"; else mkdir -p "$D.nova" && cp -R "$P/mojak-agents/." "$D.nova/" && mv "$D.nova" "$D" && ls "$D" "$D/equipe/agentes"; fi
+P="$PWD/mojak-agents-1.0.1"; D="PASTA"
+unzip -q -o "$P/pacote.zip" -d "$P" && if [ -e "$D" ]; then echo "JA EXISTE: pule para a parte Continuar ou atualizar, no fim do guia"; else mkdir -p "$D.nova" && cp -R "$P/mojak-agents/." "$D.nova/" && mv "$D.nova" "$D" && ls "$D" "$D/equipe/agentes"; fi
 ```
 
 Windows, no PowerShell:
 
 ```powershell
-$ErrorActionPreference = "Stop"; $p = "$PWD\mojak-agents-1.0.0"; $d = "PASTA"
+$ErrorActionPreference = "Stop"; $p = "$PWD\mojak-agents-1.0.1"; $d = "PASTA"
 Expand-Archive "$p\pacote.zip" $p -Force
-if (Test-Path $d) { "JA EXISTE" } else { New-Item -ItemType Directory -Force "$d.nova" | Out-Null; Copy-Item "$p\mojak-agents\*" "$d.nova" -Recurse -Force; Rename-Item "$d.nova" (Split-Path $d -Leaf); Get-ChildItem $d, "$d\equipe\agentes" -Name }
+if (Test-Path $d) { "JA EXISTE: pule para a parte Continuar ou atualizar, no fim do guia" } else { New-Item -ItemType Directory -Force "$d.nova" | Out-Null; Copy-Item "$p\mojak-agents\*" "$d.nova" -Recurse -Force; Rename-Item "$d.nova" (Split-Path $d -Leaf); Get-ChildItem $d, "$d\equipe\agentes" -Name }
 ```
 
-Confira se apareceram `COMECE-AQUI.html`, `empresa`, `entrada`, `aprovar`, `trabalho` e `equipe`, com 5 arquivos numerados e o `canais.md` em `equipe/agentes`.
+Confira se apareceram `COMECE-AQUI.html`, `empresa`, `entrada`, `aprovar`, `trabalho` e `equipe`, com 6 arquivos numerados e o `canais.md` em `equipe/agentes`.
 
 ## 5. Crie os agentes
 
 1. Chame `list_agents` e `list_sections`. Guarde em qual pasta da barra lateral você está agora, ou se não está em nenhuma. O seu próprio id vem em `read_agent`, sem argumento.
 2. Crie com `create_section` uma pasta da barra lateral com o nome da `EMPRESA`. Já existe? Use a que existe.
 3. Mude você mesmo para ela, com `assign_agent_section`. Assim os agentes novos já nascem no lugar certo.
-4. Abra os arquivos numerados de `PASTA/equipe/agentes/`, um de cada vez, na ordem. Para cada agente do arquivo, procure o nome dele em `list_agents`:
-   - **Não está lá:** crie com o nome do arquivo.
+4. Abra os arquivos de `PASTA/equipe/agentes/`, inteiros, um de cada vez, nesta ordem: `1-diretoria.md` (Diretor-geral, Revisor), `2-marketing.md` (Diretor de marketing, Social media, Designer), `3-marketing.md` (Editor de vídeo, Redator), `4-marketing.md` (Gestor de tráfego, Site), `5-vendas-e-atendimento.md` (Prospecção, Vendedor, Atendimento), `6-financeiro-e-administrativo.md` (Financeiro, Administrativo, Analista). Para cada agente do arquivo, procure em `list_agents` o nome dele e também o nome seguido de " · " e o nome da `EMPRESA`, como "Designer · Padaria Dona Célia":
+   - **Não está lá:** algum outro da lista tem, no começo da descrição, "Equipe", o nome da `EMPRESA` e a mesma frase do arquivo? A pessoa só trocou o nome dele. Pule. Nenhum tem? Crie com o nome do arquivo.
    - **Está, e a descrição começa com "Equipe" e o nome da `EMPRESA`:** já foi criado. Pule.
-   - **Está, mas é de outra equipe ou de outro assunto:** não mexa nele. Crie o novo com o nome seguido de " · " e o nome da `EMPRESA`, como "Designer · Padaria Dona Célia".
-5. Para criar, chame `create_agent` com `name`, `title`, `avatarHue`, `description` e `initialMessage` **iguais aos do arquivo**: mesmas palavras, mesmos acentos, mesmas quebras de linha. Troque só `{{EMPRESA}}` e `{{PASTA}}` pelos seus valores. Não passe `provider`, `model` nem `folders`.
+   - **Está, mas a descrição começa de outro jeito:** veja ela inteira com `read_agent`. Tem a linha "Pasta da empresa:" com a sua `PASTA`? É desta equipe, e a pessoa mudou o texto ou parou o agente. Pule. Não tem? É de outra equipe ou de outro assunto: não mexa nele, e crie o novo com o nome seguido de " · " e o nome da `EMPRESA`.
+5. Para criar, chame `create_agent` com `name`, `title`, `avatarHue`, `description` e `initialMessage` **iguais aos do arquivo que você acabou de abrir**, nunca de memória: mesmas palavras, mesmos acentos, mesmas quebras de linha. Troque só `{{EMPRESA}}` e `{{PASTA}}` pelos seus valores. Não passe `provider`, `model` nem `folders`.
 6. A cada arquivo terminado, diga à pessoa em uma linha quem chegou.
 
 **As apresentações.** Cada agente novo se apresenta na conversa dele, e o OpenBot manda uma cópia para você. Elas são para o dono ler lá. Não repasse, não comente e não responda. Se alguma chegar depois que você terminou, encerre com `routine_no_update`.
@@ -118,7 +118,7 @@ Confira se apareceram `COMECE-AQUI.html`, `empresa`, `entrada`, `aprovar`, `trab
 
 Canal é uma conversa em que vários agentes trabalham juntos. Abra `PASTA/equipe/agentes/canais.md` e chame `create_channel` para cada canal, com os dados do arquivo, trocando os nomes dos agentes pelos ids deles. Depois coloque o canal na mesma pasta da barra lateral, com `assign_agent_section` e o id do canal.
 
-Antes de criar cada um, confira em `list_channels`: já existe um com o mesmo nome, liderado por um agente desta equipe? Pule. Quem lidera é de outra equipe? Não mexa nele, e crie o novo com o nome seguido de " · " e o nome da `EMPRESA`.
+Antes de criar cada um, confira em `list_channels`: já existe um com o mesmo nome, ou com o nome seguido de " · " e o nome da `EMPRESA`, liderado por um agente desta equipe? Pule. Quem lidera é de outra equipe? Não mexa nele, e crie o novo com o nome seguido de " · " e o nome da `EMPRESA`.
 
 ## 7. Confira e entregue
 
@@ -139,15 +139,15 @@ Não faça a entrevista sobre a empresa aqui. Quem conduz é o Diretor-geral, na
 
 Leia `PASTA/equipe/versao.txt`.
 
-- **O arquivo não existe, mas há `empresa/ficha.md`:** uma atualização parou no meio. Faça a etapa 3, abra o pacote e copie a pasta `equipe` dele para dentro da `PASTA`. Depois siga para a etapa 5.
+- **O arquivo não existe, mas há `empresa/ficha.md`:** uma atualização parou no meio. Faça a etapa 3, abra o pacote e copie dele para dentro da `PASTA` a pasta `equipe` e o `COMECE-AQUI.html`. Depois faça **Atualize os agentes**, abaixo, com a pasta `equipe-antiga-...` mais recente.
 - **Nenhum dos dois existe:** a pasta é de outra coisa. Não mexa nela. Use o mesmo nome com `-equipe` no fim e siga da etapa 3.
-- **É a versão 1.0.0:** a pasta está pronta. Vá para a etapa 5 e crie só o que falta.
+- **É a versão 1.0.1:** a pasta está pronta, mas isso não diz nada sobre os agentes: a última vez pode ter parado no meio. Faça **Atualize os agentes**, abaixo.
 - **É outra versão:** faça a etapa 3 e depois troque só a parte da equipe, com os comandos abaixo. A antiga fica guardada com outro nome. Em `empresa`, só entram arquivos que ainda não existiam. `entrada`, `aprovar` e `trabalho` não são tocadas.
 
 Mac, Linux ou Git Bash:
 
 ```sh
-P="$PWD/mojak-agents-1.0.0"; N="$P/mojak-agents"; D="PASTA"; A="$D/equipe-antiga-$(cat "$D/equipe/versao.txt")"
+P="$PWD/mojak-agents-1.0.1"; N="$P/mojak-agents"; D="PASTA"; A="$D/equipe-antiga-$(cat "$D/equipe/versao.txt")"
 unzip -q -o "$P/pacote.zip" -d "$P" && [ ! -e "$A" ] && mkdir -p "$D/equipe.nova" && cp -R "$N/equipe/." "$D/equipe.nova/" && mv "$D/equipe" "$A" && mv "$D/equipe.nova" "$D/equipe" && { [ ! -e "$D/COMECE-AQUI.html" ] || cp "$D/COMECE-AQUI.html" "$A/"; } && cp "$N/COMECE-AQUI.html" "$D/"
 for f in "$N/empresa/"*; do [ -e "$D/empresa/$(basename "$f")" ] || cp "$f" "$D/empresa/"; done; cat "$D/equipe/versao.txt"
 ```
@@ -155,15 +155,26 @@ for f in "$N/empresa/"*; do [ -e "$D/empresa/$(basename "$f")" ] || cp "$f" "$D/
 Windows, no PowerShell:
 
 ```powershell
-$ErrorActionPreference = "Stop"; $p = "$PWD\mojak-agents-1.0.0"; $n = "$p\mojak-agents"; $d = "PASTA"; $a = "$d\equipe-antiga-" + (Get-Content "$d\equipe\versao.txt")
+$ErrorActionPreference = "Stop"; $p = "$PWD\mojak-agents-1.0.1"; $n = "$p\mojak-agents"; $d = "PASTA"; $a = "$d\equipe-antiga-" + (Get-Content "$d\equipe\versao.txt")
 Expand-Archive "$p\pacote.zip" $p -Force
 if (-not (Test-Path $a)) { New-Item -ItemType Directory -Force "$d\equipe.nova" | Out-Null; Copy-Item "$n\equipe\*" "$d\equipe.nova" -Recurse -Force; Rename-Item "$d\equipe" (Split-Path $a -Leaf); Rename-Item "$d\equipe.nova" "equipe"; if (Test-Path "$d\COMECE-AQUI.html") { Copy-Item "$d\COMECE-AQUI.html" $a }; Copy-Item "$n\COMECE-AQUI.html" $d -Force }
 Get-ChildItem "$n\empresa" -File | Where-Object { -not (Test-Path "$d\empresa\$($_.Name)") } | Copy-Item -Destination "$d\empresa"
 Get-Content "$d\equipe\versao.txt"
 ```
 
-O último número que aparece precisa ser 1.0.0. Não é? Nada se perdeu: peça para ela fechar as janelas abertas nessa pasta e tente mais uma vez.
+O último número que aparece precisa ser 1.0.1. Não é? Nada se perdeu: peça para ela fechar as janelas abertas nessa pasta e tente mais uma vez.
 
-Depois vá para a etapa 5 e crie os agentes e os canais que faltam. Para os que já existem, compare os arquivos novos de `equipe/agentes` com os da pasta antiga. A `description` de algum mudou? Veja com `read_agent` como ela está no agente. Se for igual à antiga, troque com `update_profile`. Se a pessoa tiver mexido nela, deixe como está.
+### Atualize os agentes
 
-No fim, conte em palavras simples o que foi atualizado e o que ficou do jeito dela.
+**Trocar os arquivos não muda os agentes.** Cada um guarda o próprio texto no OpenBot, e quem troca é você. Faça os cinco passos, nesta ordem:
+
+1. **Veja quem trocar.** A descrição de cada agente começa com "Equipe", o nome da empresa e o número do texto dele, entre parênteses. O certo agora: os 15 mostram **(Mojak 1.0.1)**. Chame `list_agents` e olhe os 15, um por um. Quem mostra outro número, ou nenhum, está com o texto antigo. Escreva a lista deles. Agente que a pessoa contratou depois não está nos arquivos: não mexa. Ninguém na lista? Vá para o passo 4.
+2. **Descubra o que é da pessoa.** Leia `PASTA/empresa/regras.md`, na parte "Ajustes em um agente só": o que está lá continua valendo. Depois chame `read_agent` em cada agente da lista. A linha "Pasta da empresa:" mostra outra pasta? É de outra empresa: tire da lista e não mexa. Procure no texto dele, frase por frase, o que não está em nenhuma pasta `equipe-antiga-...` nem no arquivo novo: foi a pessoa que pôs. Anote essas frases, quem ganhou outro nome e quem está parado (começa com "Parado, não chame.").
+3. **Troque, arquivo por arquivo.** Em `PASTA/equipe/agentes/`: `1-diretoria.md` (Diretor-geral, Revisor), `2-marketing.md` (Diretor de marketing, Social media, Designer), `3-marketing.md` (Editor de vídeo, Redator), `4-marketing.md` (Gestor de tráfego, Site), `5-vendas-e-atendimento.md` (Prospecção, Vendedor, Atendimento), `6-financeiro-e-administrativo.md` (Financeiro, Administrativo, Analista). Abra um, inteiro, e troque os agentes dele que estão na lista, um por um, antes de abrir o próximo. **Nunca escreva um texto de memória nem com um programa:** ele sai do arquivo que você acabou de abrir. Para cada agente:
+   - Chame `update_profile` com o `agentId` dele e a `description` do arquivo, igual e inteira, com o número, trocando só `{{EMPRESA}}` e `{{PASTA}}`. O nome fica como está. Só em Revisor, mande também o `title`: “Confere campanha, anúncio, página, proposta e contrato, e o que mais você pedir”.
+   - O que é da pessoa vai junto no texto novo. Quem estava parado continua parado: o texto novo começa com "Parado, não chame.", antes do resto.
+   - O OpenBot recusou porque passou de 2.000 letras? Não corte nada do arquivo. Escreva a frase da pessoa naquela parte de `PASTA/empresa/regras.md`, com o nome do agente na frente ("Redator: ..."), e mande a `description` sem ela.
+4. **Falta algum agente ou canal?** Crie, como nas etapas 5 e 6.
+5. **Confira.** Chame `list_agents` de novo. Todos mostram o número certo? Quem não mostra ficou para trás: troque. Depois chame `read_agent` nos que você trocou: o texto está inteiro, com o que era da pessoa? Faltou algo? Troque mais uma vez, só esse agente.
+
+No fim, abra o guia, como na etapa 7, e conte em palavras simples o que foi atualizado e o que ficou do jeito dela.
