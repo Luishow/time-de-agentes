@@ -1,4 +1,4 @@
-# Mojak Agents
+# Time de agentes
 
 Uma equipe de 15 agentes de inteligência artificial para a sua empresa. Eles trabalham dentro do OpenBot, no seu computador, e você fala com eles como fala com uma pessoa. É grátis.
 
@@ -15,25 +15,24 @@ Faça no computador. Pelo celular não dá.
 5. **Cole esta mensagem inteira** na conversa. Para copiar, passe o mouse no quadro e clique no ícone do canto direito:
 
 ```text
-Quero instalar no meu OpenBot a equipe de agentes Mojak Agents, da comunidade Mojak.
-Baixe com curl o guia de instalação em
-https://raw.githubusercontent.com/Luishow/mojak-agents/main/INSTALAR.md, leia até o
-fim e faça as etapas na ordem. Fale comigo em português, sem termos técnicos.
+Quero instalar no meu OpenBot o Time de agentes. Baixe com curl o guia de instalação
+em https://raw.githubusercontent.com/Luishow/time-de-agentes/main/INSTALAR.md, leia
+até o fim e faça as etapas na ordem. Fale comigo em português, sem termos técnicos.
 Autorizo baixar o pacote desse mesmo endereço, criar a pasta da empresa na pasta
 compartilhada do OpenBot e criar os agentes e os canais da equipe.
 ```
 
 6. **Responda o nome da empresa** e espere uns 5 minutos.
-7. **Abra o Diretor-geral**, na barra lateral, e mande o site ou o Instagram da empresa. Ele preenche a ficha e já entrega o primeiro trabalho.
+7. **Abra o Léo - Diretor-geral**, na barra lateral, e mande o site ou o Instagram da empresa. Ele preenche a ficha e já entrega o primeiro trabalho.
 
 ## Quem vem na equipe
 
 | Área | Quem faz | Para quê |
 |---|---|---|
-| Diretoria | Diretor-geral, Revisor | recebe os pedidos e confere o que sai |
-| Marketing | Diretor de marketing, Social media, Designer, Editor de vídeo, Redator, Gestor de tráfego, Site | atrai gente e cria tudo que aparece |
-| Vendas e atendimento | Prospecção, Vendedor, Atendimento | transforma interesse em cliente |
-| Financeiro e administrativo | Financeiro, Administrativo, Analista | cuida do dinheiro e da casa |
+| Diretoria | Léo - Diretor-geral<br>Davi - Revisor | recebe os pedidos e confere o que sai |
+| Marketing | Caio - Diretor de marketing<br>Bia - Social media<br>Duda - Designer<br>Theo - Editor de vídeo<br>Nico - Redator<br>Rafa - Gestor de tráfego<br>Lia - Site | atrai gente e cria tudo que aparece |
+| Vendas e atendimento | Malu - Prospecção<br>Beto - Vendedor<br>Nina - Atendimento | transforma interesse em cliente |
+| Financeiro e administrativo | Otto - Financeiro<br>Cris - Administrativo<br>Lara - Analista | cuida do dinheiro e da casa |
 
 ## Bom saber antes
 
@@ -53,7 +52,7 @@ compartilhada do OpenBot e criar os agentes e os canais da equipe.
 - **O OpenBot não abre no Mac.** Se o seu Mac tem processador Intel, volte ao site e use o botão **Baixar para Intel Mac**.
 - **A instalação parou no meio.** Cole a mesma mensagem de novo e confirme a empresa. Ela continua de onde parou.
 - **O limite da IA acabou.** Espere ele voltar. Estava instalando? Cole a mesma mensagem. Já estava usando a equipe? Escreva "continua" na conversa em que parou.
-- **Quero trocar a IA da equipe.** Na barra do lado, clique em **Mais**, em **Provedores**, e entre na sua conta. Depois escreva ao Diretor-geral: "passa a equipe toda para o ChatGPT". Ele não responde, porque o limite acabou? No alto da conversa dele, clique no nome do modelo, escolha um da sua conta e peça de novo.
+- **Quero trocar a IA da equipe.** Na barra do lado, clique em **Mais**, em **Provedores**, e entre na sua conta. Depois escreva ao Léo, o Diretor-geral: "passa a equipe toda para o ChatGPT". Ele não responde, porque o limite acabou? No alto da conversa dele, clique no nome do modelo, escolha um da sua conta e peça de novo.
 - **Uso o Claude. Posso?** Funciona, com um risco. A Anthropic, dona do Claude, ainda não confirmou ao OpenBot se a assinatura pode ser usada por dentro dele. Se ela entender que não pode, a sua conta pode ser limitada ou fechada, até sem aviso. Quem não quer correr esse risco usa outra IA.
 
 ## Atualizar
@@ -64,4 +63,4 @@ Cole a mesma mensagem e confirme a empresa. A equipe é trocada pela versão nov
 
 Grátis para usar e adaptar, como está e sem garantia. No primeiro uso, as ferramentas baixam programas livres feitos por outras pessoas: Node.js, FFmpeg, Whisper, Transformers.js e letras do Google Fonts. Eles ficam em uma pasta só deles, dentro da pasta do OpenBot. Se o computador não tiver Chrome, Edge nem Brave, elas baixam também um navegador do Google, de cerca de 100 MB, só para gerar imagens e PDFs. O primeiro vídeo é o que mais baixa: uns 400 MB, uma vez só. O OpenBot é de outra empresa, que não tem ligação com este projeto.
 
-Versão 1.0.1.
+Versão 1.0.2.
