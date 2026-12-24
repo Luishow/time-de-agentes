@@ -1,8 +1,8 @@
 # Time de agentes
 
-Uma equipe de 15 agentes de inteligência artificial para a sua empresa. Eles trabalham dentro do OpenBot, no seu computador, e você fala com eles como fala com uma pessoa. É grátis.
+Uma equipe de 16 agentes de inteligência artificial para a sua empresa. Eles trabalham dentro do OpenBot, no seu computador, e você fala com eles como fala com uma pessoa. É grátis.
 
-Eles preparam posts, vídeos, propostas, respostas para clientes, contas e relatórios. Você confere e decide: nada é postado nem enviado sem o seu OK, e a equipe nunca faz pagamento.
+Eles preparam posts, cartazes, banners, vídeos, matérias para o blog, propostas, respostas para clientes, contas e relatórios. Antes de criar, eles perguntam o que você quer, e fazem só o que você pediu. Depois você confere e decide: nada é postado nem enviado sem o seu OK, e a equipe nunca faz pagamento.
 
 ## Instalar
 
@@ -23,16 +23,31 @@ compartilhada do OpenBot e criar os agentes e os canais da equipe.
 ```
 
 6. **Responda o nome da empresa** e espere uns 5 minutos.
-7. **Abra o Léo - Diretor-geral**, na barra lateral, e mande o site ou o Instagram da empresa. Ele preenche a ficha e já entrega o primeiro trabalho.
+7. **Abra o Léo - Diretor-geral**, na barra lateral, e mande o site ou o Instagram da empresa. Ele preenche a ficha e diz por qual agente vale começar. São 16, mas você não precisa usar todos: comece com um.
 
 ## Quem vem na equipe
 
 | Área | Quem faz | Para quê |
 |---|---|---|
 | Diretoria | Léo - Diretor-geral<br>Davi - Revisor | recebe os pedidos e confere o que sai |
-| Marketing | Caio - Diretor de marketing<br>Bia - Social media<br>Duda - Designer<br>Theo - Editor de vídeo<br>Nico - Redator<br>Rafa - Gestor de tráfego<br>Lia - Site | atrai gente e cria tudo que aparece |
+| Marketing | Caio - Diretor de marketing<br>Bia - Social media<br>Duda - Designer<br>Theo - Editor de vídeo<br>Nico - Redator<br>Rafa - Gestor de tráfego<br>Lia - Site<br>Íris - Radar | atrai gente e cria tudo que aparece |
 | Vendas e atendimento | Malu - Prospecção<br>Beto - Vendedor<br>Nina - Atendimento | transforma interesse em cliente |
 | Financeiro e administrativo | Otto - Financeiro<br>Cris - Administrativo<br>Lara - Analista | cuida do dinheiro e da casa |
+
+## O que sai em arte
+
+Não é só post de Instagram. A Duda usa as cores, a letra e o logo que a sua empresa já tem, mostra três opções e entrega o que você escolher na medida certa:
+
+- **Redes:** post, carrossel, story, Status do WhatsApp, capa do Facebook, do YouTube e do LinkedIn.
+- **Para imprimir:** cartaz, pôster, panfleto, cardápio, plaquinha de mesa, cartão, banner de lona, banner de chão, faixa e outdoor. Vai em PDF, com a sobra de corte que a gráfica pede.
+- **Site e anúncio:** banner do site no computador e no celular, topo de e-mail, imagem de anúncio e de link.
+- **No seu estilo:** mande o print de uma arte de que você gostou, e ela faz no mesmo jeito, com a sua marca. A Íris também separa referências do seu ramo.
+
+Ela não cria logo nem marca nova: trabalha com a que você já tem.
+
+## Matérias e Google
+
+O Nico escreve matérias para o blog, para a imprensa ou para o LinkedIn, com fontes e com o que só a sua empresa sabe. Ele também é o analista de SEO da equipe: examina o seu site e o seu Perfil da Empresa no Google e entrega até cinco consertos, em ordem, com o texto novo pronto. Ele não promete posição, porque ninguém pode garantir.
 
 ## Bom saber antes
 
@@ -63,4 +78,4 @@ Cole a mesma mensagem e confirme a empresa. A equipe é trocada pela versão nov
 
 Grátis para usar e adaptar, como está e sem garantia. No primeiro uso, as ferramentas baixam programas livres feitos por outras pessoas: Node.js, FFmpeg, Whisper, Transformers.js e letras do Google Fonts. Eles ficam em uma pasta só deles, dentro da pasta do OpenBot. Se o computador não tiver Chrome, Edge nem Brave, elas baixam também um navegador do Google, de cerca de 100 MB, só para gerar imagens e PDFs. O primeiro vídeo é o que mais baixa: uns 400 MB, uma vez só. O OpenBot é de outra empresa, que não tem ligação com este projeto.
 
-Versão 1.0.2.
+Versão 1.0.3.
